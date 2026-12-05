@@ -65,6 +65,15 @@ rm -f "$NAME.zip"
 (cd .submission && zip -rq "../$NAME.zip" "$NAME")
 rm -rf .submission
 
+echo "==> clearing notebook outputs again"
+# Executing the notebook above embedded the photographs into it. Leaving them
+# there would mean the next `git commit` quietly publishes the author's face to
+# the public repository. The archive already has its copy, so strip them now and
+# leave the working tree in the same clean state the repository expects.
+$PY -m jupyter nbconvert --clear-output --inplace User_Manual.ipynb \
+    >/dev/null 2>&1 && echo "    User_Manual.ipynb is clean source again" \
+  || echo "    WARNING: could not clear notebook outputs - do NOT commit it"
+
 echo
 echo "Done:  $NAME.zip  ($(du -h "$NAME.zip" | cut -f1))"
 echo

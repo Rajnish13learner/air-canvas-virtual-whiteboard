@@ -14,3 +14,8 @@ outputs/
 # ./make_submission.sh -- they are deliberately not published here.
 docs/figures/*.png
 docs/User_Manual.html
+
+# The assembled submission folder. It contains the photo figures and the
+# executed notebook, so committing it would undo the exclusions above.
+# Rebuild it locally; it is not part of the published source.
+UPLOAD/

@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+outputs/
+.pytest_cache/
+.DS_Store
+
+# build artefact - rebuild with ./make_submission.sh
+*.zip
+.submission/
+
+# Photographs of the author and their room, and anything that embeds them.
+# These ship to the university inside the submission zip, built by
+# ./make_submission.sh -- they are deliberately not published here.
+docs/figures/*.png
+docs/User_Manual.html

@@ -1,0 +1,45 @@
+# Contactless Air-Canvas - runtime dependencies
+#
+# These pins are not cosmetic. Read the notes before loosening any of them.
+#
+# Python: 3.10 - 3.12.  MediaPipe publishes no wheels for 3.13/3.14, so a
+# default `python3` newer than 3.12 cannot install this project at all. Create
+# the environment with an explicit interpreter, e.g.
+#     python3.11 -m venv .venv
+#
+# --- hand tracking --------------------------------------------------------
+# BOTH bounds matter. MediaPipe deleted the legacy `mp.solutions` API that this
+# project (and every OpenCV hand-tracking tutorial) is built on, and deleted it
+# in TWO separate lines: the 1.x releases, and 0.10.30 onwards. So `<0.11` is
+# not enough -- 0.10.35 is still "0.10" and still has no `solutions.hands`.
+# Installing a newer one fails at startup with a bare AttributeError on
+# `mediapipe.solutions`, which looks like broken code rather than a version
+# problem. 0.10.21 is the last release of the sub-line that carries it, and the
+# last that bundles the hand-landmark model inside the wheel (so there is no
+# .task file to download and the app works offline).
+mediapipe==0.10.21
+
+# --- camera capture + drawing ---------------------------------------------
+# `opencv-contrib-python`, NOT `opencv-python`. They are rival providers of the
+# same `cv2` package: installing both does not merge them, the two wheels write
+# the same files and whichever landed last silently wins. MediaPipe 0.10.21
+# depends on opencv-contrib-python, so adding opencv-python as well leaves two
+# OpenCVs in the environment with nothing in the install log to say which one
+# `import cv2` will get. contrib is a superset, so it is the one to name.
+#
+# Pinned below 5.x: OpenCV 5 requires numpy>=2, which mediapipe 0.10.21
+# forbids, so the two cannot coexist.
+opencv-contrib-python==4.11.0.86
+
+# --- geometry -------------------------------------------------------------
+# mediapipe 0.10.21 requires numpy<2. Pinned explicitly because otherwise a
+# later `pip install` of anything wanting numpy 2 will silently upgrade it and
+# break hand tracking.
+numpy==1.26.4
+
+# --- saving notes ---------------------------------------------------------
+Pillow==10.4.0
+img2pdf==0.6.3
+
+# --- tests (optional, but `pytest tests/` is how this project is verified) --
+pytest>=8.0

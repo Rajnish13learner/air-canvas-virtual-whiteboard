@@ -1,0 +1,112 @@
+{
+  "_comment": "Gesture rules for the Contactless Air-Canvas. pattern is [thumb, index, middle, ring, little] where 1 = finger up. Edit freely and press R in the app to reload. Add hold_seconds to any rule to make it require a deliberate hold.",
+  "tuning": {
+    "extension_ratio": 1.07,
+    "thumb_ratio": 1.5,
+    "smoothing": 0.68,
+    "shape_fix": true,
+    "shape_min_confidence": 0.45
+  },
+  "rules": [
+    {
+      "pattern": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "action": "draw",
+      "description": "Index only - draws lines following the fingertip"
+    },
+    {
+      "pattern": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "action": "select",
+      "description": "Index + Middle - pick a colour or tool without drawing"
+    },
+    {
+      "pattern": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "action": "erase",
+      "description": "Open palm - erases under the palm"
+    },
+    {
+      "pattern": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "action": "pause",
+      "description": "Fist - stops drawing so the hand can move freely"
+    },
+    {
+      "pattern": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "action": "undo",
+      "description": "Little finger - removes the last stroke"
+    },
+    {
+      "pattern": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "action": "save",
+      "description": "Thumbs up - saves the current page as a PNG"
+    },
+    {
+      "pattern": [
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "action": "clear",
+      "hold_seconds": 2.0,
+      "description": "Index + Little, held 2s - clears the whole page safely"
+    },
+    {
+      "pattern": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "action": "new_page",
+      "description": "Thumb + Index - adds a new blank page"
+    },
+    {
+      "pattern": [
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "action": "export_pdf",
+      "description": "Index + Middle + Ring - exports every page as one PDF"
+    }
+  ]
+}
